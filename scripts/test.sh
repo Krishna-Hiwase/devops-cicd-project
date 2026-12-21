@@ -1,9 +1,19 @@
+#!/bin/bash
 
+set -e
 
-set -e 
-echo "testing application..."
-test -f app/index.html 
+echo "Testing application..."
 
-grep -q "Welcome to My DevOps Project " app/index.html
+if [ ! -f app/index.html ]; then
+    echo "HTML file not found!"
+    exit 1
+fi
+
+if grep -q "Welcome to My DevOps Project" app/index.html; then
+    echo "Application content verified!"
+else
+    echo "Application content not found!"
+    exit 1
+fi
 
 echo "Application test passed!"
