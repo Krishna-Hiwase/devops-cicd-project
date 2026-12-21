@@ -31,7 +31,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh 'docker rm -f devops-container || true'
-                sh 'docker run -d -p 8080:80 --name devops-container devops-app'
+                sh 'docker run -d -p 8081:80 --name devops-container devops-app'
             }
         }
     }
